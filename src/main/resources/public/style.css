@@ -8,11 +8,11 @@
 body {
     font-family: Arial, sans-serif;
     background-color: #f4f6fb;
-    color: #263248;
+    color: #2b2116;
 }
 
 header {
-    background-color: #695942;
+    background-color: #52432f;
     color: white;
     text-align: center;
     padding: 35px 20px;
@@ -42,7 +42,7 @@ section {
 
 h2 {
     margin-bottom: 20px;
-    color: #695942;
+    color: #2b2116;
 }
 
 input {
@@ -81,13 +81,13 @@ button:hover {
 }
 
 .book-card h3 {
-    color: #695942;
+    color: #2b2116;
     margin-bottom: 10px;
 }
 
 .book-card p {
     margin: 5px 0;
-    color: #5d687b;
+    color: #3d3226;
 }
 
 .delete-button {
