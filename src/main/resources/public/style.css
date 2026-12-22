@@ -12,19 +12,18 @@ body {
 }
 
 header {
-    background-color: #263b63;
+    background-color: #695942;
     color: white;
     text-align: center;
     padding: 35px 20px;
 }
-
 header h1 {
     font-size: 32px;
     margin-bottom: 10px;
 }
 
 header p {
-    color: #dce5f5;
+    color: #f1e8da;
 }
 
 main {
@@ -43,7 +42,7 @@ section {
 
 h2 {
     margin-bottom: 20px;
-    color: #263b63;
+    color: #695942;
 }
 
 input {
@@ -60,7 +59,7 @@ input:focus {
 }
 
 button {
-    background-color: #4269a5;
+    background-color: #695942;
     color: white;
     border: none;
     padding: 12px 18px;
@@ -71,7 +70,7 @@ button {
 }
 
 button:hover {
-    background-color: #304f82;
+    background-color: #53462f;
 }
 
 .book-card {
@@ -82,7 +81,7 @@ button:hover {
 }
 
 .book-card h3 {
-    color: #263b63;
+    color: #695942;
     margin-bottom: 10px;
 }
 
