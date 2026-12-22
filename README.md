@@ -1,228 +1,150 @@
+# Book Tracker
 
-# Micronaut: Building a Java REST Application
+Student ID: **73795**
+Partner's student ID: **73686**
 
-## Authors and Contributions
+## Description
 
-**Team members:**
+Book Tracker is a web application for managing a personal book list. Users can add, edit, delete and search books, set a reading status and a rating, and add authors. The application also shows movies from the partner's Movie Tracker through its REST API.
 
-- **Banu Asgarova** — Student ID: 73795 — GitHub: [BanuAsgarova73795](https://github.com/73795)
-    - Developed the Library Catalogue application
-    - Implemented the Java REST API using Micronaut
-    - Created the PostgreSQL database structure and Flyway migrations
-    - Developed the frontend using HTML, CSS and JavaScript
-    - Implemented validation, error handling and application tests
-    - Prepared and demonstrated the practical implementation
-
-- **Alina Muradova** — Student ID: 73686 — GitHub: [alinkamalinka73686](https://github.com/alinkamalinka73686)
-    - Prepared the theoretical part of the presentation
-    - Explained Micronaut concepts, architecture and framework features
-    - Prepared the theoretical presentation slides
-    - Prepared speaker notes for the theoretical part
-    - Researched Micronaut Data and database integration
+Built with Java 21, Micronaut, PostgreSQL and Flyway. It is based on my previous assignment, extended with partner API integration.
 
 ## Links
 
-- GitHub repository: https://github.com/73795/library-catalogue
-- YouTube recording: [Add shared YouTube recording URL]
-- PowerPoint: [presentation.pptx](presentation.pptx)
-- PDF: Not included.
-- Hosted demo: https://library-catalogue.onrender.com/
+- My application: https://book-tracker-hj9m.onrender.com
+- My repository: https://github.com/73795/book-tracker
+- Partner's application: https://movie-tracker-h48m.onrender.com
+- Partner's repository: https://github.com/alinkamalinka73686/movie-tracker
 
-## Learning Objectives
+The applications run on a free hosting plan, so the first request may take about a minute.
 
-After watching this presentation, viewers should understand:
-
-- What Micronaut is and how it works.
-- How to create a Java REST application using Micronaut.
-- How controllers, services and repositories work together.
-- How to connect a Micronaut application to PostgreSQL.
-- How to use Micronaut Data and Flyway migrations.
-- How to implement CRUD operations.
-- How to validate user input and handle HTTP errors.
-- How to create a simple frontend that communicates with a REST API.
-- How to test and deploy a Java web application.
-
-## Contents and Timestamps
-
-*Final timestamps will be added after recording.*
-
-- 00:00 Introduction
-- [Time] Introduction to Micronaut
-- [Time] Micronaut architecture and project structure
-- [Time] Java application implementation
-- [Time] PostgreSQL database and Flyway migrations
-- [Time] REST API and CRUD operations
-- [Time] Frontend implementation
-- [Time] Validation and error handling
-- [Time] Testing and application demonstration
-- [Time] Deployment
-- [Time] Conclusion
-
-## Application Overview
-
-The practical part of this presentation demonstrates a Library Catalogue web application.
-
-The application allows users to manage books, authors and categories.
-
-Users can:
-
-- View all books.
-- Add new books and authors.
-- Edit existing books.
-- Delete books.
-- Search for books by title.
-- View book authors and categories.
-
-### Technologies
-
-- Java 21
-- Micronaut 4.10.18
-- Gradle
-- PostgreSQL 18
-- Micronaut Data JDBC
-- Flyway
-- HTML
-- CSS
-- JavaScript
-- JUnit 5
-
-### Application Architecture
-
-The application uses a layered architecture:
-
-1. **Frontend** — HTML, CSS and JavaScript provide the user interface.
-2. **Controller** — receives HTTP requests and returns responses.
-3. **Service** — contains application logic.
-4. **Repository** — communicates with the database using Micronaut Data.
-5. **Database** — PostgreSQL stores books, authors and categories.
-
-The frontend communicates with the backend through REST API requests using HTTP and JSON.
-
-## Prerequisites and Setup
-
-### Requirements
-
-- JDK 21
-- Gradle Wrapper (included in the repository)
-- PostgreSQL database
-- IntelliJ IDEA or another Java IDE
-
-### Configuration
-
-The application uses environment variables for database configuration:
-
-- `JDBC_URL` — PostgreSQL connection URL.
-- `DB_USERNAME` — database username.
-- `DB_PASSWORD` — database password.
-
-Do not commit database credentials to the repository.
-
-Example local database configuration:
-
-- Database: `library_catalogue`
-- Host: `localhost`
-- Port: `5432`
-
-### Build the Application
-
-On Windows:
-
-```powershell
-.\gradlew.bat clean build
-```
-
-### Run the Application
-
-On Windows:
-
-```powershell
-.\gradlew.bat run
-```
-
-The application runs at:
-
-`http://localhost:8080`
-
-The frontend is available at:
-
-`http://localhost:8080/`
-
-Swagger UI is available at:
-
-`http://localhost:8080/swagger-ui/`
-
-## API and Database
-
-### Main API Endpoints
+## REST API
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/books` | Get all books |
-| GET | `/books/{id}` | Get a book by ID |
+| GET | `/api/books` | Public API used by the partner |
+| GET | `/books` | List all books |
+| GET | `/books/{id}` | Get one book |
+| GET | `/books/search?title=Dune` | Search by title |
 | POST | `/books` | Create a book |
 | PUT | `/books/{id}` | Update a book |
 | DELETE | `/books/{id}` | Delete a book |
-| GET | `/books/search?title=...` | Search books by title |
-| GET | `/authors` | Get all authors |
+| GET | `/authors` | List authors |
 | POST | `/authors` | Create an author |
-| GET | `/categories` | Get all categories |
+| GET | `/categories` | List categories |
+| GET | `/partner/movies` | Movies fetched by the backend from the partner API |
 
-### Database Structure
+### Example: public API
 
-The PostgreSQL database contains three main tables:
+Request:
 
-- `authors` — stores author information.
-- `categories` — stores book categories.
-- `books` — stores book information and references authors and categories.
+```http
+GET https://book-tracker-hj9m.onrender.com/api/books
+```
 
-The `books` table contains foreign keys referencing the `authors` and `categories` tables.
+Response:
 
-### Database Migrations
+```json
+[
+  {
+    "id": 6,
+    "title": "Quo Vadis",
+    "author": "Henryk Sienkiewicz",
+    "year": 1896,
+    "genre": "Historical Fiction",
+    "status": "COMPLETED",
+    "rating": 10
+  }
+]
+```
 
-Flyway manages database schema changes and sample data.
+`status` is `PLANNED`, `IN_PROGRESS` or `COMPLETED`. `rating` is from 1 to 10 and is optional.
 
-The migration files are located in:
+### Example: create a book
 
-`src/main/resources/db/migration/`
+```http
+POST https://book-tracker-hj9m.onrender.com/books
+Content-Type: application/json
+ 
+{
+    "title": "The Kreutzer Sonata",
+    "isbn": "9782291995517",
+    "publicationYear": 1889,
+    "authorId": 5,
+    "categoryId": 14,
+    "status": "COMPLETED",
+    "rating": 7
+}
+```
 
-## Verification and Deployment
+`authorId` and `categoryId` must be IDs returned by `/authors` and `/categories`.
 
-### Testing
+### Partner API
 
-The application was tested using:
+```http
+GET https://movie-tracker-h48m.onrender.com/api/movies
+```
 
-- JUnit tests.
-- HTTP requests in IntelliJ IDEA.
-- Swagger UI.
-- Manual frontend testing.
-- PostgreSQL queries.
+```json
+[
+  {
+    "id": 1,
+    "title": "One day",
+    "director": "Lone Scherfig",
+    "year": 2011,
+    "genre": "romantic drama",
+    "watched": true
+  }
+]
+```
 
-Verified examples include:
+If the partner API is unavailable, `/partner/movies` returns status 503, the page shows "Partner service is unavailable", and local features keep working.
 
-- Successful retrieval of books.
-- Creating, updating and deleting books.
-- HTTP 404 response when a book does not exist.
-- HTTP 400 response when the book title is empty.
+## Architecture
 
-### Deployment
+```mermaid
+flowchart LR
+    U[User's browser] --> A[Book Tracker<br>Micronaut]
+    U --> B[Movie Tracker<br>partner application]
+    A --> DA[(Book database<br>PostgreSQL)]
+    B --> DB[(Movie database)]
+    A -- GET /api/movies --> B
+    B -- GET /api/books --> A
+```
 
-The PostgreSQL database is hosted on Neon.
+## Running locally
 
-The Java web application is being deployed using Render.
+Requirements: Java 21 and PostgreSQL.
 
-Public application URL: https://library-catalogue.onrender.com/
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/73795/book-tracker.git
+   cd book-tracker
+   ```
+2. Create a PostgreSQL database named `booktracker`.
+3. Set the database password and start the application (PowerShell):
+   ```powershell
+   $env:DB_PASSWORD="your_password"
+   .\gradlew.bat run
+   ```
+4. Open http://localhost:8080
 
-The application is publicly accessible through the web browser.
+Flyway creates the tables automatically.
 
-### Screenshots
+| Variable | Default                                        |
+|---|------------------------------------------------|
+| `JDBC_URL` | `jdbc:postgresql://localhost:5432/booktracker` |
+| `DB_USERNAME` | `postgres`                                     |
+| `DB_PASSWORD` | required                                       |
+| `PARTNER_MOVIES_URL` | `http://localhost:8081/api/movies`             |
 
-Screenshots and technical evidence will be stored in the `doc/` directory.
+## Screenshots
 
-## References
+### My books (local data)
 
-- [Micronaut Official Documentation](https://docs.micronaut.io/)
-- [Micronaut Data Documentation](https://micronaut-projects.github.io/micronaut-data/latest/guide/)
-- [Gradle Documentation](https://docs.gradle.org/)
-- [PostgreSQL Documentation](https://www.postgresql.org/docs/)
-- [Flyway Documentation](https://documentation.red-gate.com/flyway)
-- [JUnit 5 User Guide](https://junit.org/junit5/docs/current/user-guide/)
+![Local books](screenshots/books.png)
+
+### Partner's movies (external data)
+
+![Partner movies](screenshots/movies.png)
+ 
