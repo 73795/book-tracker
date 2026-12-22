@@ -1,0 +1,132 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+    color: #263248;
+}
+
+header {
+    background-color: #263b63;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #dce5f5;
+}
+
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #263b63;
+}
+
+input {
+    padding: 12px;
+    margin: 5px;
+    border: 1px solid #d5dbe5;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4269a5;
+}
+
+button {
+    background-color: #4269a5;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    margin: 5px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #304f82;
+}
+
+.book-card {
+    border: 1px solid #e1e6ef;
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+}
+
+.book-card h3 {
+    color: #263b63;
+    margin-bottom: 10px;
+}
+
+.book-card p {
+    margin: 5px 0;
+    color: #5d687b;
+}
+
+.delete-button {
+    background-color: #c94b55;
+}
+
+.delete-button:hover {
+    background-color: #a9343e;
+}
+
+.edit-button {
+    background-color: #d49336;
+}
+
+.edit-button:hover {
+    background-color: #b77924;
+}
+
+#message {
+    margin: 15px 5px;
+    font-weight: bold;
+}
+
+#cancelButton {
+    background-color: #777;
+}
+
+#cancelButton[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    input {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    button {
+        margin: 5px 2px;
+    }
+}

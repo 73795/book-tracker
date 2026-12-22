@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Book Tracker</h1>
+    <p>Track your books and discover movies</p>
+</header>
+
+<main>
+    <section class="search-section">
+        <h2>Find a Book</h2>
+        <input type="text" id="searchInput" placeholder="Search by book title...">
+        <button id="searchButton">Search</button>
+        <button id="showAllButton">Show All</button>
+    </section>
+
+    <section class="form-section">
+        <h2>Add a New Author</h2>
+        <form id="authorForm">
+            <input type="text" id="firstName" placeholder="First name" required>
+            <input type="text" id="lastName" placeholder="Last name" required>
+            <button type="submit">Add Author</button>
+        </form>
+    </section>
+
+    <section class="form-section">
+        <h2 id="formTitle">Add a New Book</h2>
+        <form id="bookForm">
+            <input type="text" id="title" placeholder="Book title" required>
+            <input type="text" id="isbn" placeholder="ISBN">
+            <input type="number" id="publicationYear" placeholder="Publication year" min="1">
+            <select id="authorId" required>
+                <option value="">Choose an author</option>
+            </select>
+            <select id="categoryId" required>
+                <option value="">Choose a category</option>
+            </select>
+            <select id="status">
+                <option value="PLANNED">Planned</option>
+                <option value="IN_PROGRESS">In progress</option>
+                <option value="COMPLETED">Completed</option>
+            </select>
+            <input type="number" id="rating" placeholder="Rating 1-10" min="1" max="10">
+            <button type="submit" id="submitButton">Add Book</button>
+            <button type="button" id="cancelButton" hidden>Cancel</button>
+        </form>
+    </section>
+
+    <p id="message"></p>
+
+    <section class="books-section">
+        <h2>All Books</h2>
+        <div id="booksList"></div>
+    </section>
+
+    <section class="books-section">
+        <h2>Partner's Movies</h2>
+        <ul id="partner-movies"><li>Loading...</li></ul>
+    </section>
+</main>
+
+<script src="script.js"></script>
+<script>
+    fetch('/partner/movies')
+        .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+        .then(movies => {
+            const list = document.getElementById('partner-movies');
+            list.textContent = movies.length ? '' : 'No movies yet';
+            movies.forEach(m => {
+                const li = document.createElement('li');
+                li.textContent = [m.title, m.director, m.year, m.genre].filter(Boolean).join(', ');
+                list.appendChild(li);
+            });
+        })
+        .catch(() => {
+            document.getElementById('partner-movies').textContent = 'Partner service is unavailable';
+        });
+</script>
+</body>
+</html>

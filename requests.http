@@ -1,0 +1,14 @@
+DELETE http://localhost:8080/books/9999
+
+###
+
+POST http://localhost:8080/books
+Content-Type: application/json
+
+{
+  "title": "",
+  "isbn": "123456789",
+  "publicationYear": 2020,
+  "authorId": 1,
+  "categoryId": 1
+}

@@ -1,0 +1,55 @@
+
+package com.example.library;
+
+import io.micronaut.runtime.EmbeddedApplication;
+import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
+import io.micronaut.http.HttpRequest;
+import io.micronaut.http.HttpResponse;
+import io.micronaut.http.HttpStatus;
+import io.micronaut.http.client.HttpClient;
+import io.micronaut.http.client.annotation.Client;
+import io.micronaut.http.client.exceptions.HttpClientResponseException;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+
+import jakarta.inject.Inject;
+
+@MicronautTest
+class LibraryCatalogueTest {
+
+    @Inject
+    EmbeddedApplication<?> application;
+
+    @Inject
+    @Client("/")
+    HttpClient client;
+
+    @Test
+    void testItWorks() {
+        Assertions.assertTrue(application.isRunning());
+    }
+
+    @Test
+    void testGetAllBooks() {
+        HttpResponse<String> response = client.toBlocking()
+                .exchange(HttpRequest.GET("/books"), String.class);
+
+        Assertions.assertEquals(HttpStatus.OK, response.getStatus());
+    }
+
+    @Test
+    void testInvalidBook() {
+        Book book = new Book("", "123456789", 2020, 1L, 1L);
+
+        HttpClientResponseException exception = Assertions.assertThrows(
+                HttpClientResponseException.class,
+                () -> client.toBlocking().exchange(
+                        HttpRequest.POST("/books", book),
+                        String.class
+                )
+        );
+
+        Assertions.assertEquals(HttpStatus.BAD_REQUEST, exception.getStatus());
+    }
+}
